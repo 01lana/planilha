@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Privacidade e LGPD, PlanilhA</title><link rel="icon" href="icone-192.png"><style>
+@font-face{font-family:Plex;src:url(ibm-plex-mono-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Plex;src:url(ibm-plex-mono-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:Estencil;src:url(ussr-stencil.ttf) format("truetype");font-weight:400 900;font-display:swap}
+/* Cores de Sanzo Wada, A Dictionary of Color Combinations. Combinação 286: Violet Blue, Peacock Blue, Orange Yellow, Burnt Sienna. Combinação 300: Turquoise Green, Calamine Blue, Cream Yellow, Grenadine Pink. */
+:root{color-scheme:only light;--violet:#40456a;--peacock:#00939b;--yel:#fcb315;--sienna:#ae5224;--turq:#b5decc;--cala:#78cdd0;--cream:#fdbf68;--gren:#f48067;--bg:#fff;--ink:var(--violet);--mut:#62678a;--line:var(--violet);--soft:#e4f3ec;--sky:var(--turq);--wall:#fff;--on:var(--violet);--blue:var(--peacock);--red:var(--sienna);--bad:#a34a1e;--bar:var(--peacock)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 Plex,ui-monospace,Menlo,monospace;overflow-x:clip;padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+h1,h2,.big{font-family:Estencil,Impact,sans-serif;font-weight:800;line-height:1;margin:0;text-transform:uppercase}
+h2{font-size:26px;margin:36px 0 8px;text-wrap:balance}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border:0;background:none;border-radius:0;padding:0 14px}
+:focus-visible{outline:3px solid var(--bar);outline-offset:2px}
+.w{max-width:640px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}.mut{color:var(--mut)}.bad{color:var(--bad)}.sm{font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style><style>.ld{border-left:6px solid var(--turq);padding-left:12px;margin:14px 0}.ld dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;font-size:14px}.ld dt{font-weight:600}.ld dd{margin:0}.li{padding-left:20px}.li li{margin:0 0 9px}h3{margin:22px 0 0;font-size:16px}h1{font-size:36px}header{background:var(--turq);padding:26px 0}a{color:inherit}</style></head><body><header><div class="w"><h1>Privacidade e LGPD</h1><p style="margin:8px 0 0">PlanilhA, controle de gastos pessoais</p></div></header><main class="w" id="m"></main><script>const DRV='No seu Google Drive, com uma cópia neste aparelho.',ATE='Até você apagar.',NAO='Não. Fica ligado à sua conta Google.';
+const PASSO={
+login:['Seu e-mail do Google e uma autorização de acesso. O app não vê sua senha.','O e-mail e a autorização ficam neste aparelho.','A autorização vale cerca de uma hora e pode ser renovada quando você abre o app. O e-mail fica até você sair.','Não. O e-mail identifica você.'],
+renda:['Quanto você recebe e o nome da entrada.',DRV,ATE,NAO],
+moradia:['Valor de aluguel e condomínio.',DRV,ATE,NAO],
+mes:['Renda, moradia, categorias e limites.',DRV,ATE,NAO],
+parcelas:['Valor, nome da compra, categoria e número de parcelas.',DRV,ATE,NAO],
+limites:['Nome e limite de cada categoria.',DRV,ATE,NAO],
+fecha:['Nenhum dado novo. A conta usa o que você já informou.','O resultado não é guardado.','Some quando você fecha a tela.','Não se aplica.'],
+lancar:['Data, valor, descrição, categoria e forma de pagamento.',DRV,ATE,NAO],
+conta:['Descrição, valor, data e se já foi paga.',DRV,ATE,NAO],
+importar:['Datas, valores e descrições do arquivo, lidos neste aparelho.','O arquivo não é guardado. Só os gastos que você confirmar vão para o seu Google Drive.','O arquivo sai da memória ao fechar o app. Os gastos ficam até você apagar.','Não. Sobrenomes são abreviados, mas isso não é anonimização.'],
+feedback:['O texto que você escrever.','O app não guarda. O texto vai para o WhatsApp, na conversa que você escolher.','Até ser apagado da conversa.','Não. A mensagem sai com o seu nome e número.'],
+copia:['Seus lançamentos, em um arquivo CSV.','Onde você escolher salvar.','Até você apagar o arquivo.','Não. O arquivo mostra datas, valores e descrições.'],
+apagar:['Nada.','Os registros são trocados por marcas vazias, neste aparelho e no Drive, para que outro aparelho não traga os dados de volta.','O Google pode manter versões anteriores do arquivo por um tempo.','As marcas não têm valores nem descrições.']};
+const ld=k=>{const[c,g,p,a]=PASSO[k];return`<details class="ld"><summary>Seus dados neste passo</summary><dl><dt>Coleta</dt><dd>${c}</dd><dt>Guarda</dt><dd>${g}</dd><dt>Prazo</dt><dd>${p}</dd><dt>Anônimo?</dt><dd>${a}</dd></dl><p>LGPD: uso particular, sem fim econômico (art. 4º, I). Você pode ver, corrigir, copiar e apagar.</p></details>`};
+const li=a=>'<ul class="li">'+a.map(x=>'<li>'+x+'</li>').join('')+'</ul>';const PV={priv:['Privacidade e LGPD','O que acontece com os seus dados',()=>`<h2>Resumo</h2><p>O PlanilhA não tem servidor próprio. O app roda no seu aparelho e guarda os dados no <b>seu</b> Google Drive, em uma pasta oculta que só ele usa. Ele não consegue abrir seus outros arquivos.</p>
+<h2>Passo a passo</h2>${[['Entrar com o Google','login'],['Montar o mês','mes'],['Lançar um gasto','lancar'],['Compras parceladas','parcelas'],['Contas a pagar e receber','conta'],['Importar fatura ou extrato','importar'],['Enviar feedback','feedback'],['Baixar uma cópia','copia'],['Apagar tudo','apagar']].map(([t,k])=>`<h3>${t}</h3>`+ld(k).replace('<details class="ld"><summary>Seus dados neste passo</summary>','<div class="ld">').replace(/<p>LGPD.*<\/details>/,'</div>')).join('')}
+<h2>Quem pode ver</h2>${li(['<b>Seus gastos:</b> só você. Quem criou o app não recebe nada.','<b>Google:</b> guarda o arquivo no seu Drive, segundo os termos e a política de privacidade dele. Os servidores podem estar fora do Brasil.','<b>Quem usa o mesmo aparelho:</b> pode abrir o app. Em aparelho dividido, toque em "Sair desta conta", em Ajustes.','<b>Mudanças no app:</b> quem criou pode alterar o código. Use só se confia nessa pessoa.'])}
+<h2>E o GitHub?</h2><p>O GitHub é o site que entrega as telas do app, como uma banca que entrega um caderno em branco. O que você escreve não volta para lá.</p>${li(['<b>O que fica lá:</b> só o código do app, que é público. Nenhum gasto, nome ou e-mail seu.','<b>O que ele registra:</b> o endereço IP de quem abre o site, por segurança. O IP pode ser um dado pessoal, não é anonimizado, e o prazo é definido pelo GitHub.','<b>Proteções:</b> o acesso usa conexão criptografada (HTTPS), e o app é programado para trocar dados só com o próprio site e com o Google Drive.'])}
+<h2>O que diz a LGPD</h2><p>A Lei 13.709/2018 não se aplica quando uma pessoa trata dados para fins particulares e não econômicos (art. 4º, I). É o caso do uso em família. Mesmo assim, o app segue a ideia da lei: guardar só o necessário e deixar o controle com você.</p>${li(['<b>Ver e corrigir:</b> toque em qualquer lançamento.','<b>Levar uma cópia</b> ou <b>apagar tudo:</b> em Ajustes.','<b>Retirar a autorização:</b> na sua Conta Google, em conexões com apps de terceiros.','<b>Tirar dúvidas:</b> com quem te mostrou o app.'])}<p class="mut sm">Este texto é informativo e não é um parecer jurídico. Atualizado em 23/12/2026.</p>`]};document.getElementById("m").innerHTML=PV.priv[2]()+"<p><a href=\"./\">Abrir o PlanilhA</a></p>";</script></body></html>
